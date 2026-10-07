@@ -1,4 +1,4 @@
-#Project- CampusRide - University Ride Management System
+#CampusRide - University Ride Management System
 import database_test
 from model import Student, Driver, Ride
 class RideManager:
