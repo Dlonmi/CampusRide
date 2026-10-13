@@ -1,5 +1,5 @@
 # CampusRide - University Ride Management System
-# Driver ratings features
+# Driver ratings and reviews
 import database_test
 from model import Student, Driver, Ride
 class RideManager:
