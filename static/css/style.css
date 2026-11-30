@@ -1,0 +1,245 @@
+
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fa;
+    color: #1e293b;
+    margin: 0;
+}
+
+
+/* Navigation bar */
+.navbar {
+    background-color: #172554;
+    color: white;
+    padding: 20px 50px;
+}
+
+.navbar h2 {
+    margin: 0;
+}
+
+.navbar p {
+    margin-bottom: 0;
+}
+
+
+/* Hero section */
+.hero {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    color: #172554;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #64748b;
+    max-width: 600px;
+    margin: 15px auto;
+    line-height: 1.6;
+}
+
+
+/* Access cards */
+.access-section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+}
+
+.access-card {
+    background-color: white;
+    padding: 30px;
+    width: 300px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.access-card h2 {
+    color: #172554;
+}
+
+.access-card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.access-card button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+/* Login page */
+
+.login-container {
+    background-color: white;
+    width: 350px;
+    margin: 80px auto;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.login-container h1 {
+    color: #172554;
+    text-align: center;
+}
+
+.login-container p {
+    color: #64748b;
+    text-align: center;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 25px;
+}
+
+.login-container label {
+    margin-bottom: 8px;
+}
+
+.login-container input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.login-container button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.login-container a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+
+/* RIDE HISTORY */
+
+.ride-history-container {
+    width: 85%;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.ride-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ride-details-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.ride-details-link h3 {
+    margin-top: 0;
+    color: #1d3557;
+}
+
+.ride-details-link:hover h3 {
+    text-decoration: underline;
+}
+
+.ride-details-link p {
+    margin: 8px 0;
+}
+
+.ride-status {
+    margin-top: 15px;
+    margin-bottom: 12px;
+}
+
+.status-icon {
+    margin: 0 5px;
+    font-size: 16px;
+}
+
+.ride-card form button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.ride-card form button:hover {
+    background-color: #b02a37;
+}
+
+/* DRIVER PORTAL */
+
+.access-container {
+    width: 85%;
+    max-width: 900px;
+    margin: 30px auto;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.access-container .access-card {
+    flex: 1;
+    min-width: 250px;
+}
+
+.access-container .access-card a {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #1d3557;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.access-container .access-card a:hover {
+    background-color: #457b9d;
+}
+
+.ride-card form button {
+    background-color: #1d3557;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.ride-card form button:hover {
+    background-color: #457b9d;
+}
+
+.error-message {
+    color: #dc3545;
+    margin: 10px 0;
+}

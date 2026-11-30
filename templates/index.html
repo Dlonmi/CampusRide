@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>CampusRide</title>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h2>CampusRide</h2>
+        <p>University Ride Management System</p>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Your Campus. Your Ride.</h1>
+
+        <p>
+            A smarter way for students to request rides
+            and drivers to manage university transportation.
+        </p>
+    </section>
+
+
+    <!-- Access Section -->
+    <section class="access-section">
+
+        <div class="access-card">
+            <h2>Student Portal</h2>
+            <p>Request rides, track your journeys and manage your ride history.</p>
+            <a href="{{ url_for('student') }}">Continue as Student</a>
+        </div>
+
+        <div class="access-card">
+            <h2>Driver Portal</h2>
+            <p>View available rides, accept requests and manage your trips.</p>
+            <a href="{{ url_for('driver') }}">Continue as Driver</a>
+        </div>
+
+    </section>
+</body>
+</html>

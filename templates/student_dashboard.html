@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusRide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CampusRide</h2>
+        <p>Student Dashboard</p>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome, {{ student.name }}!</h1>
+        <p>What would you like to do today?</p>
+    </section>
+
+    <section class="access-section">
+
+        <div class="access-card">
+            <h2>Request a Ride</h2>
+            <p>Request transportation to your preferred destination.</p>
+            <a href="{{ url_for('request_ride') }}">Request Now</a>
+        </div>
+
+        <div class="access-card">
+            <h2>Ride History</h2>
+            <p>View your previous and current ride activities.</p>
+            <a href="{{ url_for('ride_history') }}">View History</a>
+        </div>
+
+    </section>
+
+    <a href="{{ url_for('home') }}">Return to Home</a>
+
+</body>
+</html>

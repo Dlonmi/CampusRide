@@ -1,2 +1,19 @@
+# Python
 __pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# SQLite database
 campusride.db
+
+# Jupyter Notebook
+.ipynb_checkpoints/

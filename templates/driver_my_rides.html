@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Rides | CampusRide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CampusRide</h2>
+        <div>
+            <a href="{{ url_for('driver_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('available_rides') }}">Available Rides</a>
+            <a href="{{ url_for('my_rides') }}">My Rides</a>
+            <a href="{{ url_for('driver_logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>My Rides</h1>
+        <p>View and manage your assigned rides.</p>
+    </section>
+
+    <section class="ride-history-container">
+
+        {% if rides %}
+
+            {% for ride in rides %}
+
+                <div class="ride-card">
+
+                    <h3>Ride {{ ride.ride_id }}</h3>
+
+                    <p>
+                        <strong>Student:</strong>
+                        {{ ride.student.name }}
+                    </p>
+
+                    <p>
+                        <strong>Pickup:</strong>
+                        {{ ride.pickup }}
+                    </p>
+
+                    <p>
+                        <strong>Destination:</strong>
+                        {{ ride.destination }}
+                    </p>
+
+                    <div class="ride-status">
+                        <strong>Status:</strong>
+
+                        {% if ride.status == "ACCEPTED" %}
+                            🔵
+                        {% elif ride.status == "IN-PROGRESS" %}
+                            🟠
+                        {% elif ride.status == "COMPLETED" %}
+                            🟢
+                        {% elif ride.status == "CANCELLED" %}
+                            🔴
+                        {% endif %}
+
+                        {{ ride.status }}
+                    </div>
+
+                    {% if ride.status == "ACCEPTED" %}
+
+                        <form method="POST"
+                              action="{{ url_for('driver_start_ride', ride_id=ride.ride_id) }}"
+                              onsubmit="return confirm('Are you sure you want to start this ride?');">
+
+                            <button type="submit">Start Ride</button>
+
+                        </form>
+
+                    {% elif ride.status == "IN-PROGRESS" %}
+
+                        <form method="POST"
+                              action="{{ url_for('driver_complete_ride', ride_id=ride.ride_id) }}"
+                              onsubmit="return confirm('Are you sure you want to complete this ride?');">
+
+                            <button type="submit">Complete Ride</button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>You haven't accepted any rides yet.</p>
+
+        {% endif %}
+
+    </section>
+
+</body>
+</html>

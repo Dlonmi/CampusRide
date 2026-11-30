@@ -1,6 +1,6 @@
 import sqlite3
 from model import Student, Driver, Ride
-conn = sqlite3.connect("campusride.db")
+conn = sqlite3.connect("campusride.db", check_same_thread=False)
 cursor = conn.cursor()
 cursor.execute(
     '''CREATE TABLE IF NOT EXISTS students (
@@ -81,6 +81,42 @@ def update_driver_status(driver_id, status):
         WHERE driver_id = ?''', (status, driver_id)
     )
     conn.commit()
+
+
+def accept_ride(ride_id, driver_id):
+    try:
+        cursor.execute("BEGIN")
+
+        cursor.execute('''
+            UPDATE rides
+            SET status = 'ACCEPTED', driver_id = ?
+            WHERE ride_id = ? AND status = 'REQUESTED'
+            AND driver_id IS NULL
+        ''', (driver_id, ride_id))
+
+        # Check whether the ride was actually updated
+        if cursor.rowcount != 1:
+            conn.rollback()
+            return False
+
+        cursor.execute('''
+            UPDATE drivers
+            SET status = 'UNAVAILABLE'
+            WHERE driver_id = ? AND status = 'AVAILABLE'
+        ''', (driver_id,))
+
+        # Check whether the driver was actually updated
+        if cursor.rowcount != 1:
+            conn.rollback()
+            return False
+
+        conn.commit()
+        return True
+
+    except sqlite3.Error:
+        conn.rollback()
+        raise
+
 
 def start_ride(ride_id):
     cursor.execute(

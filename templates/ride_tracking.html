@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ride Tracking | CampusRide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CampusRide</h2>
+        <p>Ride Tracking</p>
+    </nav>
+
+    <div class="login-container">
+        <h1>Ride {{ ride.ride_id }}</h1>
+
+        <p><strong>Pickup:</strong> {{ ride.pickup }}</p>
+        <p><strong>Destination:</strong> {{ ride.destination }}</p>
+
+        <hr>
+
+        <h2>Ride Progress</h2>
+
+        <p>Current Status: <strong>{{ ride.status }}</strong></p>
+
+        {% if ride.status == "CANCELLED" %}
+
+            <p>Your ride has been cancelled.</p>
+
+        {% else %}
+
+            <div class="progress-list">
+
+                <p>
+                    {% if ride.status in ["REQUESTED", "ACCEPTED", "IN-PROGRESS", "COMPLETED"] %}
+                        ✓
+                    {% else %}
+                        ○
+                    {% endif %}
+                    Ride Requested
+                </p>
+
+                <p>
+                    {% if ride.status in ["ACCEPTED", "IN-PROGRESS", "COMPLETED"] %}
+                        ✓
+                    {% else %}
+                        ○
+                    {% endif %}
+                    Driver Accepted
+                </p>
+
+                <p>
+                    {% if ride.status in ["IN-PROGRESS", "COMPLETED"] %}
+                        ✓
+                    {% else %}
+                        ○
+                    {% endif %}
+                    Journey Started
+                </p>
+
+                <p>
+                    {% if ride.status == "COMPLETED" %}
+                        ✓
+                    {% else %}
+                        ○
+                    {% endif %}
+                    Ride Completed
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        <hr>
+
+        {% if ride.driver %}
+            <p><strong>Driver:</strong> {{ ride.driver.name }}</p>
+        {% else %}
+            <p><strong>Driver:</strong> Awaiting assignment</p>
+        {% endif %}
+
+        <a href="{{ url_for('student_dashboard') }}">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

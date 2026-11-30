@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Registration | CampusRide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CampusRide</h2>
+        <a href="{{ url_for('home') }}">Home</a>
+    </nav>
+
+    <div class="login-container">
+        <h1>Driver Registration</h1>
+        <p>Complete your details to register.</p>
+
+        <form method="POST" action="{{ url_for('driver_register') }}">
+
+            <input type="hidden" name="driver_id" value="{{ driver_id }}">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="license_number">License Number</label>
+            <input type="text" id="license_number"
+                   name="license_number" required>
+
+            <button type="submit">Register</button>
+
+        </form>
+    </div>
+
+</body>
+</html>

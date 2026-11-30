@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Rides | CampusRide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CampusRide</h2>
+        <div>
+            <a href="{{ url_for('driver_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('available_rides') }}">Available Rides</a>
+            <a href="{{ url_for('my_rides') }}">My Rides</a>
+            <a href="{{ url_for('driver_logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Available Rides</h1>
+        <p>Choose a ride request to accept.</p>
+    </section>
+
+    <section class="ride-history-container">
+
+        {% if rides %}
+
+            {% for ride in rides %}
+
+                <div class="ride-card">
+
+                    <h3>Ride {{ ride.ride_id }}</h3>
+
+                    <p>
+                        <strong>Student:</strong>
+                        {{ ride.student.name }}
+                    </p>
+
+                    <p>
+                        <strong>Pickup:</strong>
+                        {{ ride.pickup }}
+                    </p>
+
+                    <p>
+                        <strong>Destination:</strong>
+                        {{ ride.destination }}
+                    </p>
+
+                    <div class="ride-status">
+                        <strong>Status:</strong>
+                        🟡 {{ ride.status }}
+                    </div>
+
+                    {% if driver.status == "AVAILABLE" %}
+                        <form method="POST"
+                              action="{{ url_for('driver_accept_ride', ride_id=ride.ride_id) }}"
+                              onsubmit="return confirm('Are you sure you want to accept this ride?');">
+
+                            <button type="submit">Accept Ride</button>
+
+                        </form>
+                    {% else %}
+                        <p>You already have an assigned ride.</p>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>There are currently no available rides.</p>
+
+        {% endif %}
+
+    </section>
+
+</body>
+</html>

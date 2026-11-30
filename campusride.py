@@ -72,13 +72,22 @@ class RideManager:
         #return ride_id
     def accept_ride(self, ride, driver):
         if ride.status == 'REQUESTED' and driver.status == 'AVAILABLE':
-            ride.driver = driver
-            ride.status = 'ACCEPTED'
-            driver.status = 'UNAVAILABLE'
-            database_test.assign_driver(ride.ride_id, driver.driver_id)
-            database_test.update_driver_status(driver.driver_id, 'UNAVAILABLE')
+    
+            success = database_test.accept_ride(
+                ride.ride_id, driver.driver_id
+            )
+    
+            if success:
+                ride.driver = driver
+                ride.status = 'ACCEPTED'
+                driver.status = 'UNAVAILABLE'
+                print("Ride accepted successfully!")
+            else:
+                print("Unable to accept ride. Please try again.")
+            
         else:
-            print("Invalid Ride")
+            print("Invalid Ride or Driver unavailable.")
+            
     def request_ride(self, student, pickup, destination):
         ride_id = database_test.generate_ride_id()
         ride = Ride(ride_id, pickup, destination, student, status='REQUESTED')
@@ -276,6 +285,6 @@ def driver_dashboard(driver, manager):
         else:
             print("Invalid choice")
 
-
-manager = RideManager()
-login_system(manager)
+if __name__ == "__main__":
+    manager = RideManager()
+    login_system(manager)

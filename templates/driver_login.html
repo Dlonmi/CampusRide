@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Login | CampusRide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CampusRide</h2>
+        <a href="{{ url_for('home') }}">Home</a>
+    </nav>
+
+    <div class="login-container">
+        <h1>Driver Login</h1>
+        <p>Enter your Driver ID to continue.</p>
+
+        <form method="POST" action="{{ url_for('driver') }}">
+            <label for="driver_id">Driver ID</label>
+            <input
+                type="text"
+                id="driver_id"
+                name="driver_id"
+                placeholder="Enter your Driver ID"
+                required
+            >
+
+            <button type="submit">Continue</button>
+        </form>
+    </div>
+
+</body>
+</html>

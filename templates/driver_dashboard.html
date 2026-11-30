@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Dashboard | CampusRide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CampusRide</h2>
+        <div>
+            <a href="{{ url_for('driver_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('available_rides') }}">Available Rides</a>
+            <a href="{{ url_for('my_rides') }}">My Rides</a>
+            <a href="{{ url_for('driver_logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome, {{ driver.name }}!</h1>
+        <p>Manage your rides from your dashboard.</p>
+    </section>
+
+    <section class="access-container">
+
+        <div class="access-card">
+            <h2>Available Rides</h2>
+            <p>View ride requests waiting for a driver.</p>
+            <h3>{{ available_count }}</h3>
+            <a href="{{ url_for('available_rides') }}">View Available Rides</a>
+        </div>
+
+        <div class="access-card">
+            <h2>My Rides</h2>
+            <p>View your assigned and completed rides.</p>
+            <h3>{{ my_rides_count }}</h3>
+            <a href="{{ url_for('my_rides') }}">View My Rides</a>
+        </div>
+
+    </section>
+
+</body>
+</html>

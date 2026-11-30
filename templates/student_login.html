@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | CampusRide</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>Student Login</h1>
+        <p>Enter your student ID to continue or register.</p>
+
+        <form method="POST" action="{{ url_for('student') }}">
+            <label for="student_id">Student ID</label>
+            <input
+                type="text"
+                id="student_id"
+                name="student_id"
+                placeholder="Enter your student ID"
+                required
+            >
+
+            <button type="submit">Continue</button>
+        </form>
+
+        <a href="{{ url_for('home') }}">Back to Home</a>
+
+    </div>
+
+</body>
+</html>
